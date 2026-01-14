@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maaf Sayang ❤️ </title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mochiy+Pop+P+One:wght@400;700&display=swap');
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(45deg, #ff9a9e, #fecfef, #fecfef, #ff9a9e);
+  background-size: 400% 400%;
+  font-family: 'Mochiy Pop P One', sans-serif;
+  animation: gradientShift 5s ease infinite;
+  overflow: hidden; /* Hindari scroll di mobile */
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+input#open { display: none; }
+.valentines-day-card {
+  position: relative;
+  width: clamp(280px, 50vw, 400px); /* Responsif: 280px min, 50vw max 400px */
+  height: clamp(280px, 50vw, 400px);
+  transform-style: preserve-3d;
+  transform: perspective(2500px);
+  transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55); /* Smooth ease */
+}
+.card-front {
+  position: absolute;
+  background: linear-gradient(135deg, #fff0f3, #ffeef0);
+  width: 100%;
+  height: 100%;
+  transform-origin: left;
+  box-shadow: inset 100px 20px 100px rgba(0,0,0,.15), 30px 0 50px rgba(0,0,0,0.3);
+  transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  border-radius: 20px;
+}
+.card-front:before {
+  content: "Tap/Klik untuk buka ❤️";
+  position: absolute;
+  width: 90%;
+  height: 90%;
+  background: linear-gradient(135deg, #d04e4e, #ff6b6b);
+  top: 5%;
+  left: 5%;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(16px, 4vw, 20px); /* Responsif font */
+  color: white;
+  text-align: center;
+}
+.card-inside {
+  position: absolute;
+  background: linear-gradient(135deg, #fff0f3, #ffeef0);
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  left: 0;
+  top: 0;
+  box-shadow: inset 100px 20px 100px rgba(0,0,0,0.22), 100px 20px 100px rgba(0,0,0,0.1);
+  border-radius: 20px;
+}
+.open {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  background: transparent;
+  z-index: 6;
+  cursor: pointer;
+  /* Touch-friendly di mobile */
+  padding: 20px;
+}
+#open:checked ~ .valentines-day-card {
+  transform: perspective(2500px) rotateY(-180deg);
+}
+#open:checked ~ .card-front {
+  transform: rotateY(-180deg);
+  box-shadow: inset 100px 20px 100px rgba(0,0,0,.13), 30px 0 50px rgba(0,0,0,0.1);
+}
+#open:checked ~ .card-front:before {
+  z-index: 5;
+  background: linear-gradient(135deg, #fff0f3, #ffeef0);
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  box-shadow: inset 100px 20px 100px rgba(0,0,0,.1), 30px 0 50px rgba(0,0,0,0.1);
+  content: "";
+}
+.text-one {
+  position: absolute;
+  color: #333;
+  font-size: clamp(20px, 5vw, 28px);
+  top: 10%;
+  width: 100%;
+  text-align: center;
+  font-weight: 700;
+}
+.text-one:before {
+  content: "Maaf ya sayangku 💔";
+  top: -10%;
+  color: #d04e4e;
+  font-size: clamp(18px, 4.5vw, 24px);
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+.text-one:after {
+  content: "Aku salah besar 😢 Tolong maafin aku  ❤️\nJangan putus ya? ♾️🧿";
+  top: 40%;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  font-size: clamp(14px, 3.5vw, 20px);
+  color: #333;
+  line-height: 1.4;
+  white-space: pre-line; /* Jaga baris baru */
+}
+/* Elemen animasi dengan ukuran responsif */
+.heart {
+  position: absolute;
+  background-color: #d04e4e;
+  height: clamp(50px, 15vw, 60px);
+  width: clamp(50px, 15vw, 60px);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  animation: beat 1s infinite;
+  border-radius: 10px;
+}
+.heart:before, .heart:after {
+  content: "";
+  background-color: #d04e4e;
+  border-radius: 50%;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+}
+.heart:before { top: -50%; left: 0; }
+.heart:after { left: 50%; top: 0; }
+@keyframes beat {
+  0%, 40%, 100% { transform: translate(-50%, -50%) rotate(-45deg) scale(1); }
+  25%, 60% { transform: translate(-50%, -50%) rotate(-45deg) scale(1.2); }
+}
+.smile {
+  position: absolute;
+  width: clamp(25px, 8vw, 30px);
+  height: clamp(12px, 4vw, 15px);
+  background-color: #333;
+  z-index: 1;
+  border-radius: 0 0 100px 100px;
+  top: 60%;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: smileAnim 2s infinite;
+}
+@keyframes smileAnim {
+  0%, 100% { border-radius: 0 0 100px 100px; height: clamp(12px, 4vw, 15px); }
+  50% { height: clamp(20px, 6vw, 25px); }
+}
+.smile:before {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  width: clamp(18px, 5vw, 20px);
+  height: clamp(18px, 5vw, 20px);
+  background-color: #030202;
+  top: clamp(4px, 1.5vw, 5px);
+  left: clamp(4px, 1.5vw, 5px);
+}
+.eyes {
+  position: absolute;
+  border-radius: 50%;
+  background-color: #333;
+  width: clamp(8px, 3vw, 10px);
+  height: clamp(8px, 3vw, 10px);
+  z-index: 1;
+  top: 55%;
+  left: 55%;
+  box-shadow: clamp(-35px, -12vw, -40px) 0 #333;
+  animation: blink 3s infinite;
+}
+@keyframes blink {
+  0%, 90% { transform: scale(1); }
+  95% { transform: scale(1, 0.1); }
+}
+/* Optimasi Mobile */
+@media (hover: none) and (pointer: coarse) { /* Hanya mobile/touch */
+  .open { padding: 40px; } /* Area tap lebih besar */
+  body { padding: 10px; }
+}
+/* Desktop hover tambahan */
+@media (hover: hover) {
+  .valentines-day-card:hover { transform: perspective(2500px) translateZ(20px); }
+}
+</style>
+</head>
+<body>
+<input id="open" type="checkbox">
+<label class="open" for="open"></label>
+<div class="valentines-day-card">
+  <div class="card-front"></div>
+  <div class="card-inside">
+    <div class="text-one"></div>
+    <div class="heart"></div>
+    <div class="smile"></div>
+    <div class="eyes"></div>
+  </div>
+</div>
+<script>
+// Efek suara klik (opsional, ignore jika gagal di mobile)
+document.querySelector('.open').addEventListener('click', function(e) {
+  e.preventDefault();
+  const audio = new Audio('https://youtu.be/jSUSFow70no?si=fzwTkFun92IgQeSh');
+  audio.volume = 0.5;
+  audio.play().catch(() => {});
+});
+</script>
+</body>
+</html>
